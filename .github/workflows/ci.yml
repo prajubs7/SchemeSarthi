@@ -1,0 +1,19 @@
+name: CI
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5       # get your code
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci                     # exact install from lock file
+      - run: npx tsc --noEmit           # type check
+      - run: npm run lint
+      - run: npm test

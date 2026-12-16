@@ -8,7 +8,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 const DEDUPE_DAYS = 14;
 const DEADLINE_WINDOW_DAYS = 30;
 const LAUNCH_WINDOW_DAYS = 7;
-const PAGE_SIZE = 200;
 
 type Finding = {
   user_id: string;
