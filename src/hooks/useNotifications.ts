@@ -18,7 +18,7 @@ export function useNotifications(userId: string | undefined) {
     enabled: !!userId,
   });
 
-  // Optimistic: flip is_read in the cache right away, roll back if the request fails,
+  // Optimistic: flip read in the cache right away, roll back if the request fails,
   // and refetch either way so the cache ends up matching the server.
   const updateCache = async (
     update: (list: AppNotification[]) => AppNotification[],
@@ -39,7 +39,7 @@ export function useNotifications(userId: string | undefined) {
     mutationFn: (id: string) => markRead(id),
     onMutate: (id: string) =>
       updateCache(list =>
-        list.map(n => (n.id === id ? { ...n, is_read: true } : n)),
+        list.map(n => (n.id === id ? { ...n, read: true } : n)),
       ),
     onError: rollback,
     onSettled: refetch,
@@ -48,13 +48,13 @@ export function useNotifications(userId: string | undefined) {
   const readAll = useMutation({
     mutationFn: (_: void) => markAllRead(userId as string),
     onMutate: () =>
-      updateCache(list => list.map(n => ({ ...n, is_read: true }))),
+      updateCache(list => list.map(n => ({ ...n, read: true }))),
     onError: rollback,
     onSettled: refetch,
   });
 
   const unread = useMemo(
-    () => (query.data ?? []).filter(n => !n.is_read),
+    () => (query.data ?? []).filter(n => !n.read),
     [query.data],
   );
 

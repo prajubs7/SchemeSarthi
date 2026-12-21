@@ -11,6 +11,6 @@ export interface AppNotification {
   scheme_id: string | null;
   notification_type: NotificationType;
   change_summary: string;
-  is_read: boolean;
+  read: boolean;
   created_at: string;
 }
