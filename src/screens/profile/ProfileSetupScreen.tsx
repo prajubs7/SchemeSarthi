@@ -444,6 +444,7 @@ function StepBody({ children }: { children: ReactNode }) {
   return <View style={styles.body}>{children}</View>;
 }
 
+
 const styles = StyleSheet.create({
   header: { gap: spacing.sm, marginBottom: spacing.xl },
   body: { gap: spacing.xl },
