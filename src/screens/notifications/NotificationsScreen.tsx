@@ -109,7 +109,7 @@ export default function NotificationsScreen({ navigation }: Props) {
   }, [refetch]);
 
   const open = (n: AppNotification) => {
-    if (!n.is_read) markRead(n.id);
+    if (!n.read) markRead(n.id);
     if (n.scheme_id)
       navigation.navigate('SchemeDetail', { schemeId: n.scheme_id });
   };

@@ -36,7 +36,7 @@ export default function NotificationRow({
   const style =
     NOTIFICATION_STYLE[notification.notification_type] ??
     NOTIFICATION_STYLE.scheme_updated;
-  const unread = !notification.is_read;
+  const unread = !notification.read;
   const when = formatRelativeTime(notification.created_at);
   return (
     <Card
